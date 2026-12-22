@@ -6,6 +6,7 @@
 html {
   margin: 0;
   padding: 0;
+  min-width: 320px;
   scroll-behavior: smooth;
 }
 
@@ -13,16 +14,52 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  font-family: "Tajawal", sans-serif;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   min-height: 100vh;
+  width: 100%;
 }
 
 button,
 input,
-select,
-textarea {
-  font-family: inherit;
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  color: #202010;
+  background: #d6ad57;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0d8ae;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #b9954f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #80602c;
 }
 

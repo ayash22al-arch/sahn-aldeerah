@@ -1,8 +1,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import "./heritage.css";
 
-// const WHATSAPP_NUMBER = "966594089708";
 const WHATSAPP_NUMBER = "967717340649";
 
 const freshJuices = [
@@ -47,7 +47,7 @@ const specialMixNames = [
   "كرز رمان عنب",
 ];
 
-const bottles = [
+const bottleNames = [
   "عوار قلب",
   "هفانا",
   "رمان",
@@ -56,6 +56,10 @@ const bottles = [
   "تريكانا",
 ];
 
+const freshSizes = ["وسط", "كبير", "لتر", "لتر ونصف", "3 لتر", "5 لتر"];
+const ideaSizes = ["وسط", "كبير", "لتر", "لتر ونصف"];
+const specialSizes = ["وسط", "كبير", "لتر", "لتر ونصف", "3 لتر"];
+
 const productImages = {
   "عصير مانجو": "/images/mango.png",
   "برتقال خلاط": "/images/orang.png",
@@ -63,196 +67,129 @@ const productImages = {
   "مطبق": "/images/motabk.png",
 };
 
-const makeJuiceProducts = (names, prices, sizes, prefix) =>
-  names.map((name, index) => ({
-    id: `${prefix}-${index}`,
+function makeJuiceProducts(names, prices, sizes, category) {
+  return names.map((name, index) => ({
+    id: `${category}-${index}-${name}`,
     name,
-    sizes: sizes.slice(0, prices[index].length),
-    prices: prices[index],
-    image: productImages[name] ?? "",
+    prices: Array.isArray(prices[index]) ? prices[index] : prices,
+    sizes,
+    category,
+    image: productImages[name] || "",
   }));
+}
+
+const freshProducts = makeJuiceProducts(
+  freshJuices.map((item) => item[0]),
+  freshJuices.map((item) => item[1]),
+  freshSizes,
+  "fresh"
+);
+
+const ideaProducts = makeJuiceProducts(
+  ideaMixNames,
+  ideaMixNames.map(() => [6, 8, 15, 20]),
+  ideaSizes,
+  "idea"
+);
+
+const specialProducts = makeJuiceProducts(
+  specialMixNames,
+  specialMixNames.map(() => [5, 7, 8, 15, 20]),
+  specialSizes,
+  "special"
+);
+
+const bottleProducts = bottleNames.map((name, index) => ({
+  id: `bottle-${index}`,
+  name,
+  prices: [],
+  sizes: [],
+  category: "bottle",
+  image: "",
+}));
 
 const juiceSections = [
-  {
-    id: "fresh",
-    title: "العصائر الطازجة",
-    description: "عصائر طازجة بمذاق طبيعي",
-    products: makeJuiceProducts(
-      freshJuices.map((item) => item[0]),
-      freshJuices.map((item) => item[1]),
-      ["وسط", "كبير", "لتر", "لتر ونصف", "3 لتر", "5 لتر"],
-      "fresh"
-    ),
-  },
-  {
-    id: "idea",
-    title: "خلطات فكرة جاهزة",
-    description: "تشكيلة متنوعة من الخلطات المميزة",
-    products: makeJuiceProducts(
-      ideaMixNames,
-      ideaMixNames.map(() => [6, 8, 15, 20]),
-      ["وسط", "كبير", "لتر", "لتر ونصف"],
-      "idea"
-    ),
-  },
-  {
-    id: "special",
-    title: "الخلطات الخاصة",
-    description: "خلطات بنكهات مميزة",
-    products: makeJuiceProducts(
-      specialMixNames,
-      specialMixNames.map(() => [5, 7, 8, 15, 20]),
-      ["وسط", "كبير", "لتر", "لتر ونصف", "3 لتر"],
-      "special"
-    ),
-  },
-  {
-    id: "bottles",
-    title: "الزجاجات الجاهزة",
-    description: "تشكيلة الزجاجات الجاهزة",
-    products: bottles.map((name, index) => ({
-      id: `bottle-${index}`,
-      name,
-      sizes: [],
-      prices: null,
-      price: null,
-      image: "",
-    })),
-  },
+  { title: "العصائر الطازجة", subtitle: "انتعاش طبيعي بطعم الفاكهة", products: freshProducts },
+  { title: "خلطات فكرة جاهزة", subtitle: "خلطات مميزة بمذاق خاص", products: ideaProducts },
+  { title: "الخلطات الخاصة", subtitle: "مزيج من النكهات المنعشة", products: specialProducts },
+  { title: "الزجاجات الجاهزة", subtitle: "خلطاتنا المميزة في زجاجات", products: bottleProducts },
 ];
 
 const foodSections = [
   {
-    id: "main-dishes",
     title: "الأطباق الرئيسية",
-    products: [
-      "مطبق",
-      "مقلقل لحم",
-      "بازلاء تونة",
-      "فول حاوة",
-      "لحسة",
-    ],
+    products: ["مطبق", "مقلقل لحم", "بازلاء تونة", "فول حاوة", "لحسة"],
   },
   {
-    id: "chapati",
     title: "الشباتي",
     products: [
-      "شباتي مقلقل لحم",
-      "شباتي كبده",
-      "شباتي بيض",
-      "شباتي دجاج",
-      "شباتي جبن",
-      "شباتي تونه",
-      "شباتي بر",
-      "شباتي بيض وجبن",
-      "رطب وكريس بالسمن والعسل",
-      "شباتي ساده",
+      "شباتي مقلقل لحم", "شباتي كبده", "شباتي بيض", "شباتي دجاج",
+      "شباتي جبن", "شباتي تونه", "شباتي بر", "شباتي بيض وجبن",
+      "رطب وكريس بالسمن والعسل", "شباتي ساده",
     ],
   },
   {
-    id: "pastries",
     title: "المعجنات والمطبق",
     products: [
-      "مطبق لحم",
-      "مطبق خضار",
-      "مطبق جبن سائل",
-      "مطبق جبن مالح",
-      "مطبق جبن حلو",
-      "مطبق تونه",
-      "مطبق صحن الديرة",
-      "مطبق نوتيلا",
+      "مطبق لحم", "مطبق خضار", "مطبق جبن سائل", "مطبق جبن مالح",
+      "مطبق جبن حلو", "مطبق تونه", "مطبق صحن الديرة", "مطبق نوتيلا",
     ],
   },
   {
-    id: "sandwiches",
     title: "السندوتشات والبرجر",
     products: [
-      "زنجر برجر",
-      "برجر لحم",
-      "برجر دجاج",
-      "تورتيلا",
-      "زنجر شباتي",
-      "زنجر تورتيلا",
-      "كباب لحم",
-      "فلافل",
-      "نقانق",
-      "كباب دجاج",
-      "دجاج مكسيكي",
-      "بطاطس",
+      "زنجر برجر", "برجر لحم", "برجر دجاج", "تورتيلا",
+      "زنجر شباتي", "زنجر تورتيلا", "كباب لحم", "فلافل",
+      "نقانق", "كباب دجاج", "دجاج مكسيكي", "بطاطس",
     ],
   },
   {
-    id: "popular-meals",
     title: "الأكلات الشعبية والوجبات",
     products: [
-      "مقلقل لحم",
-      "مقلقل دجاج",
-      "فول طاوه",
-      "شكشوكه عدني",
-      "لحسه",
-      "فاصوليا",
-      "بزاليا تونه",
-      "تونه",
-      "سلته",
-      "عقدة دجاج",
-      "معصوب",
-      "عريكه",
-      "شباتي",
-      "مرسى",
+      "مقلقل لحم", "مقلقل دجاج", "فول طاوه", "شكشوكه عدني",
+      "لحسه", "فاصوليا", "بزاليا تونه", "تونه", "سلته",
+      "عقدة دجاج", "معصوب", "عريكه", "شباتي", "مرسى",
     ],
   },
-].map((section) => ({
+].map((section, sectionIndex) => ({
   ...section,
   products: section.products.map((name, index) => ({
-    id: `${section.id}-${index}`,
+    id: `food-${sectionIndex}-${index}-${name}`,
     name,
-    sizes: [],
-    prices: null,
     price: [5, 10, 20][index % 3],
-    image:
-      productImages[name] ??
-      (name.startsWith("مطبق") ? productImages["مطبق"] : ""),
-    category: section.title,
+    image: productImages[name] || "",
+    category: "food",
   })),
 }));
 
 function getCurrentPage() {
-  if (window.location.pathname === "/juices") return "juices";
-  if (window.location.pathname === "/food") return "food";
+  const path = window.location.pathname;
+  if (path === "/juices") return "juices";
+  if (path === "/food") return "food";
   return "home";
 }
 
 function ProductCard({ product, onAdd }) {
-  const [selectedSize, setSelectedSize] = useState(
-    product.sizes?.[0] ?? ""
-  );
+  const [selectedSize, setSelectedSize] = useState(0);
 
-  const selectedIndex = product.sizes?.indexOf(selectedSize) ?? -1;
+  const isJuice = product.category !== "food";
+  const hasPrice = isJuice
+    ? product.prices && product.prices.length > 0
+    : Number.isFinite(product.price);
 
-  const price = product.sizes?.length
-    ? selectedIndex >= 0 && product.prices
-      ? product.prices[selectedIndex]
-      : null
-    : product.price ?? null;
-
-  const handleAdd = () => {
-    onAdd({
-      ...product,
-      selectedSize,
-      selectedPrice: price,
-    });
-  };
+  const sizes = product.sizes || [];
+  const prices = product.prices || [];
+  const selectedPrice = isJuice ? prices[selectedSize] : product.price;
 
   return (
     <article className="product-card">
-      <div className="product-image">
+      <div className="product-image-wrap">
         {product.image ? (
-          <img src={product.image} alt={product.name} />
+          <img className="product-image" src={product.image} alt={product.name} loading="lazy" />
         ) : (
           <div className="image-placeholder">
-            <span className="placeholder-icon">✦</span>
-            <span>صورة المنتج</span>
-            <small>صحن الديرة</small>
+            <span>صحن الديرة</span>
+            <small>{product.category === "food" ? "مذاق من الديرة" : "عصائر طازجة"}</small>
           </div>
         )}
       </div>
@@ -260,53 +197,49 @@ function ProductCard({ product, onAdd }) {
       <div className="product-info">
         <h3>{product.name}</h3>
 
-        {product.sizes?.length > 0 && (
+        {isJuice && sizes.length > 0 && (
           <div className="size-picker">
-            <div className="size-picker-heading">
-              <span>اختر الحجم المناسب</span>
-              <small>مرّر لاكتشاف المزيد</small>
-            </div>
-
-            <div
-              className="size-options"
-              aria-label={`أحجام ${product.name}`}
-            >
-              {product.sizes.map((size) => (
+            <div className="size-picker-heading">اختر الحجم</div>
+            <div className="size-options">
+              {sizes.slice(0, prices.length).map((size, index) => (
                 <button
                   type="button"
-                  key={size}
-                  className={`size-option ${
-                    selectedSize === size ? "active" : ""
-                  }`}
-                  onClick={() => setSelectedSize(size)}
-                  aria-pressed={selectedSize === size}
+                  key={`${size}-${index}`}
+                  className={`size-option ${selectedSize === index ? "selected" : ""}`}
+                  onClick={() => setSelectedSize(index)}
                 >
-                  <svg
-                    className="size-glass-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M6 3h12l-1.4 17H7.4L6 3Z" />
-                    <path d="M7 8h10" />
-                  </svg>
-                  <span>{size}</span>
+                  {size}
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        <div className="selected-price">
-          <span>السعر</span>
-          <strong>
-            {price !== null ? `${price} ريال` : "السعر قيد التأكيد"}
-          </strong>
-        </div>
+        <div className="product-bottom">
+          {hasPrice ? (
+            <div className="selected-price">
+              <strong>{selectedPrice}</strong>
+              <span>ريال</span>
+            </div>
+          ) : (
+            <div className="selected-price pending-price">السعر عند الطلب</div>
+          )}
 
-        <button className="add-button" onClick={handleAdd}>
-          <span>＋</span> أضف إلى الطلب
-        </button>
+          <button
+            type="button"
+            className="add-button"
+            disabled={!hasPrice}
+            onClick={() =>
+              onAdd({
+                ...product,
+                size: isJuice ? sizes[selectedSize] : "",
+                price: selectedPrice,
+              })
+            }
+          >
+            {hasPrice ? "أضف للطلب +" : "قريباً"}
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -314,69 +247,48 @@ function ProductCard({ product, onAdd }) {
 
 function MenuSection({ section, onAdd }) {
   return (
-    <section className="menu-section" id={section.id}>
+    <section className="menu-section">
       <div className="section-heading">
-        <span className="section-line" />
         <div>
+          <span className="section-kicker">من قائمة صحن الديرة</span>
           <h2>{section.title}</h2>
-          {section.description && <p>{section.description}</p>}
+          {section.subtitle && <p>{section.subtitle}</p>}
         </div>
-        <span className="section-line" />
+        <span className="section-count">{section.products.length} صنف</span>
       </div>
 
       <div className="products-grid">
         {section.products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            onAdd={onAdd}
-          />
+          <ProductCard key={product.id} product={product} onAdd={onAdd} />
         ))}
       </div>
     </section>
   );
 }
 
-function Cart({ items, onClose, onQuantity, onRemove, onSend }) {
-  const knownTotal = items.reduce(
-    (sum, item) =>
-      sum + (item.selectedPrice ?? 0) * item.quantity,
-    0
-  );
-
-  const hasUnpricedItems = items.some(
-    (item) => item.selectedPrice === null
-  );
+function Cart({ items, onClose, onChangeQuantity, onRemove, onSend }) {
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="cart-overlay" onClick={onClose}>
-      <aside
-        className="cart-panel"
-        onClick={(event) => event.stopPropagation()}
-      >
+    <div className="cart-overlay" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <aside className="cart-panel" dir="rtl">
         <div className="cart-header">
           <div>
-            <span className="eyebrow">صحن الديرة</span>
+            <span className="section-kicker">طلبك من عندنا</span>
             <h2>سلة الطلبات</h2>
           </div>
-
-          <button
-            className="close-cart"
-            onClick={onClose}
-            aria-label="إغلاق"
-          >
-            ×
-          </button>
+          <button className="close-cart" onClick={onClose} aria-label="إغلاق">×</button>
         </div>
 
         {items.length === 0 ? (
           <div className="empty-cart">
-            <span>🛒</span>
-            <h3>سلتك فارغة</h3>
-            <p>أضف العصائر والوجبات التي ترغب بها.</p>
-            <button className="add-button" onClick={onClose}>
-              تصفح المنيو
-            </button>
+            <span className="empty-cart-icon">🛒</span>
+            <h3>سلتك فارغة حالياً</h3>
+            <p>اختر ما تشتهيه من قائمة العصائر والمأكولات.</p>
+            <button className="add-button" onClick={onClose}>تصفح القائمة</button>
           </div>
         ) : (
           <>
@@ -385,67 +297,32 @@ function Cart({ items, onClose, onQuantity, onRemove, onSend }) {
                 <div className="cart-item" key={item.cartId}>
                   <div className="cart-item-details">
                     <strong>{item.name}</strong>
-
-                    {item.selectedSize && (
-                      <span>الحجم: {item.selectedSize}</span>
-                    )}
-
-                    <b>
-                      {item.selectedPrice !== null
-                        ? `${item.selectedPrice} ريال`
-                        : "السعر يحدد عند التأكيد"}
-                    </b>
+                    {item.size && <span>الحجم: {item.size}</span>}
+                    <span>{item.price} ريال</span>
                   </div>
-
                   <div className="cart-item-actions">
                     <div className="quantity-control">
-                      <button
-                        onClick={() => onQuantity(item.cartId, 1)}
-                        aria-label="زيادة الكمية"
-                      >
-                        +
-                      </button>
-
+                      <button onClick={() => onChangeQuantity(item.cartId, -1)}>−</button>
                       <span>{item.quantity}</span>
-
-                      <button
-                        onClick={() => onQuantity(item.cartId, -1)}
-                        aria-label="إنقاص الكمية"
-                      >
-                        −
-                      </button>
+                      <button onClick={() => onChangeQuantity(item.cartId, 1)}>+</button>
                     </div>
-
-                    <button
-                      className="remove-item"
-                      onClick={() => onRemove(item.cartId)}
-                    >
-                      حذف
-                    </button>
+                    <button className="remove-item" onClick={() => onRemove(item.cartId)}>حذف</button>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="cart-summary">
-              <div className="total-row">
-                <span>الإجمالي</span>
-                <strong>{knownTotal} ريال</strong>
+              <div className="cart-total-row">
+                <span>عدد القطع</span><strong>{count}</strong>
               </div>
-
-              {hasUnpricedItems && (
-                <p className="price-note">
-                  توجد أصناف لم تُحدد أسعارها بعد؛ الإجمالي الحالي لا يشملها.
-                </p>
-              )}
-
+              <div className="cart-total-row total-price">
+                <span>الإجمالي</span><strong>{total} ريال</strong>
+              </div>
               <button className="whatsapp-button" onClick={onSend}>
-                <span>◉</span> إرسال الطلب عبر واتساب
+                <span>إرسال الطلب عبر واتساب</span>
+                <span>↗</span>
               </button>
-
-              <p className="cart-note">
-                ستفتح رسالة الطلب في واتساب، ويمكنك مراجعتها ثم إرسالها.
-              </p>
             </div>
           </>
         )}
@@ -454,305 +331,243 @@ function Cart({ items, onClose, onQuantity, onRemove, onSend }) {
   );
 }
 
+function Header({ page, cartCount, onCart, onNavigate }) {
+  return (
+    <header className="site-header">
+      <button className="brand" onClick={() => onNavigate("home")} aria-label="الرئيسية">
+        <span className="brand-mark">ص</span>
+        <span className="brand-copy">
+          <strong>صحن الديرة</strong>
+          <small>للأكلات الشعبية والوجبات السريعة والعصائر الطازجة</small>
+        </span>
+      </button>
+
+      <nav className="header-links">
+        <button className={page === "juices" ? "active" : ""} onClick={() => onNavigate("juices")}>العصائر</button>
+        <button className={page === "food" ? "active" : ""} onClick={() => onNavigate("food")}>المأكولات</button>
+      </nav>
+
+      <button className="cart-top-button" onClick={onCart}>
+        <span className="cart-symbol">🛒</span>
+        <span>طلباتي</span>
+        <b>{cartCount}</b>
+      </button>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-brand">
+        <span className="brand-mark">ص</span>
+        <strong>صحن الديرة</strong>
+      </div>
+      <p>من قلب الديرة.. مذاق يجمعنا!</p>
+      <small>تصميم وبرمجة: عياش المليكي</small>
+    </footer>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState(getCurrentPage);
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
 
-  const navigate = (path) => {
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, "", path);
-    }
-
-    setPage(getCurrentPage());
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  useEffect(() => {
+    const handlePopState = () => setPage(getCurrentPage());
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   useEffect(() => {
-    const handleBack = () => {
-      setPage(getCurrentPage());
-      window.scrollTo(0, 0);
-    };
-
-    window.addEventListener("popstate", handleBack);
-
-    return () => {
-      window.removeEventListener("popstate", handleBack);
-    };
-  }, []);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [page]);
 
   const cartCount = useMemo(
     () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
     [cartItems]
   );
 
-  const addToCart = (product) => {
-    const size = product.selectedSize || "";
-    const cartId = `${product.id}-${size}`;
+  function navigate(nextPage) {
+    const path = nextPage === "home" ? "/" : `/${nextPage}`;
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, "", path);
+    }
+    setPage(nextPage);
+  }
 
+  function addToCart(product) {
+    const cartId = `${product.id}-${product.size || "single"}`;
     setCartItems((current) => {
-      const existing = current.find(
-        (item) => item.cartId === cartId
-      );
-
+      const existing = current.find((item) => item.cartId === cartId);
       if (existing) {
         return current.map((item) =>
-          item.cartId === cartId
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+          item.cartId === cartId ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-
-      return [
-        ...current,
-        {
-          ...product,
-          cartId,
-          quantity: 1,
-        },
-      ];
+      return [...current, { ...product, cartId, quantity: 1 }];
     });
-
     setCartOpen(true);
-  };
+  }
 
-  const changeQuantity = (cartId, amount) => {
+  function changeQuantity(cartId, change) {
     setCartItems((current) =>
       current
         .map((item) =>
           item.cartId === cartId
-            ? { ...item, quantity: item.quantity + amount }
+            ? { ...item, quantity: item.quantity + change }
             : item
         )
         .filter((item) => item.quantity > 0)
     );
-  };
+  }
 
-  const removeFromCart = (cartId) => {
-    setCartItems((current) =>
-      current.filter((item) => item.cartId !== cartId)
-    );
-  };
+  function removeFromCart(cartId) {
+    setCartItems((current) => current.filter((item) => item.cartId !== cartId));
+  }
 
-  const sendOrder = () => {
-    if (cartItems.length === 0) return;
+  function sendOrder() {
+    if (!cartItems.length) return;
 
-    const knownTotal = cartItems.reduce(
-      (sum, item) =>
-        sum + (item.selectedPrice ?? 0) * item.quantity,
-      0
-    );
-
+    const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const lines = cartItems.map((item, index) => {
-      const size = item.selectedSize
-        ? ` - الحجم: ${item.selectedSize}`
-        : "";
-
-      const price =
-        item.selectedPrice !== null
-          ? `${item.selectedPrice} ريال`
-          : "السعر يحدد عند التأكيد";
-
-      return `${index + 1}. ${item.name}${size}\nالكمية: ${item.quantity}\nالسعر: ${price}`;
+      const sizeText = item.size ? ` - الحجم: ${item.size}` : "";
+      return `${index + 1}. ${item.name}${sizeText}\nالكمية: ${item.quantity}\nالسعر: ${item.price} ريال\nالإجمالي: ${item.price * item.quantity} ريال`;
     });
 
-    const hasUnpricedItems = cartItems.some(
-      (item) => item.selectedPrice === null
-    );
-
     const message = [
-      "هلا والله، يعطيكم العافية.",
-      "",
-      "هذا طلبي:",
+      "السلام عليكم ورحمة الله وبركاته",
+      "أرغب بطلب من صحن الديرة:",
       "",
       ...lines,
       "",
-      `الإجمالي${hasUnpricedItems ? " المعروف" : ""}: ${knownTotal} ريال`,
-      ...(hasUnpricedItems
-        ? ["ملاحظة: فيه أصناف أسعارها تحتاج تأكيد."]
-        : []),
-      "",
-      "يعطيكم العافية، وبانتظار تأكيد الطلب.",
+      `الإجمالي الكلي: ${total} ريال`,
+      "يعطيكم العافية.",
     ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      message
-    )}`;
-
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-  };
+  }
+
+  const isHome = page === "home";
+  const isJuices = page === "juices";
 
   return (
-    <div className="app" dir="rtl">
-      <header className="site-header">
-        <a
-          className="brand"
-          href="/"
-          onClick={(event) => {
-            event.preventDefault();
-            navigate("/");
-          }}
-        >
-          <span className="brand-mark">ص</span>
+    <div className={`app page-${page}`} dir="rtl">
+      <Header
+        page={page}
+        cartCount={cartCount}
+        onCart={() => setCartOpen(true)}
+        onNavigate={navigate}
+      />
 
-          <span>
-            <strong>صحن الديرة</strong>
-            <small>
-              للأكلات الشعبية والوجبات السريعة والعصائر الطازجة
-            </small>
-          </span>
-        </a>
-
-        <button
-          className="cart-top-button"
-          onClick={() => setCartOpen(true)}
-        >
-          <span>🛒</span>
-          طلباتي
-          {cartCount > 0 && <b>{cartCount}</b>}
-        </button>
-      </header>
-
-      <main id="home">
-        {page === "home" && (
-          <>
-            <section className="hero">
-              <div className="hero-content">
-                <span className="hero-kicker">أهلاً وسهلاً بكم</span>
-
-                <h1>من قلب الديرة.. مذاق يجمعنا!</h1>
-
-                <p>
-                  اكتشفوا مذاق الأكلات الشعبية والوجبات السريعة والعصائر الطازجة.
-                </p>
+      {isHome ? (
+        <main>
+          <section className="hero">
+            <div className="hero-content">
+              <span className="hero-eyebrow">أهلاً وسهلاً بكم في</span>
+              <h1>صحن <em>الديرة</em></h1>
+              <h2>من قلب الديرة.. مذاق يجمعنا!</h2>
+              <p>
+                نرحب بكم لتعيشوا تجربة تجمع أصالة المذاق الشعبي،
+                وروعة الوجبات السريعة، وانتعاش العصائر الطازجة.
+              </p>
+              <div className="hero-actions">
+                <button className="hero-main-button" onClick={() => navigate("food")}>اكتشف المأكولات</button>
+                <button className="hero-outline-button" onClick={() => navigate("juices")}>تصفح العصائر</button>
               </div>
-
-              <div className="hero-decoration">
-                <span>صحن</span>
-                <strong>الديرة</strong>
-                <small>مذاق أصيل</small>
+              <div className="hero-note">
+                <span>✦</span> جودة نعتز بها.. ومذاق يجمعنا
               </div>
-            </section>
-
-            <section className="menu-choice">
-              <div className="main-heading">
-                <span className="eyebrow">قائمة الطعام</span>
-                <h2>اختر قائمتك</h2>
-                <p>
-                  تصفح الأصناف واختر ما يناسبك، ثم أضفه إلى طلبك.
-                </p>
-              </div>
-
-              <div className="main-menu-grid">
-                <button
-                  className="main-menu-card"
-                  onClick={() => navigate("/juices")}
-                >
-                  <span className="menu-card-icon">🥤</span>
-                  <strong>قائمة العصائر</strong>
-                  <small>العصائر الطازجة والخلطات والزجاجات</small>
-                  <span className="menu-card-link">عرض القائمة ←</span>
-                </button>
-
-                <button
-                  className="main-menu-card"
-                  onClick={() => navigate("/food")}
-                >
-                  <span className="menu-card-icon">🍽️</span>
-                  <strong>قائمة المأكولات</strong>
-                  <small>الأطباق الرئيسية والوجبات الشعبية</small>
-                  <span className="menu-card-link">عرض القائمة ←</span>
-                </button>
-              </div>
-            </section>
-          </>
-        )}
-
-        {page === "juices" && (
-          <div className="full-menu">
-            <button
-              className="back-home-button"
-              onClick={() => navigate("/")}
-            >
-              ← العودة إلى الصفحة الرئيسية
-            </button>
-
-            <div className="menu-title">
-              <span className="eyebrow">مشروبات طازجة</span>
-              <h2>قائمة العصائر</h2>
-              <p>اختر العصير والحجم المناسب لك.</p>
             </div>
 
-            {juiceSections.map((section) => (
-              <MenuSection
-                key={section.id}
-                section={section}
-                onAdd={addToCart}
-              />
-            ))}
-          </div>
-        )}
+            <div className="hero-visual">
+              <div className="hero-image-main">
+                <img src="/images/mokkal.png" alt="مقلقل لحم" />
+              </div>
+              <div className="hero-image-juice">
+                <img src="/images/orang.png" alt="عصير برتقال طازج" />
+              </div>
+              <div className="hero-image-small">
+                <img src="/images/motabk.png" alt="مطبق" />
+              </div>
+              <span className="hero-stamp">طازج<br />ولذيذ</span>
+              <span className="hero-decoration">✦</span>
+            </div>
+          </section>
 
-        {page === "food" && (
-          <div className="full-menu">
-            <button
-              className="back-home-button"
-              onClick={() => navigate("/")}
-            >
-              ← العودة إلى الصفحة الرئيسية
-            </button>
-
-            <div className="menu-title">
-              <span className="eyebrow">مذاق من الديرة</span>
-              <h2>قائمة المأكولات</h2>
-              <p>اختر وجبتك وأضفها إلى طلبك.</p>
+          <section className="home-menu-section">
+            <div className="main-heading">
+              <span className="section-kicker">اختر ما تشتهي</span>
+              <h2>قوائم صحن الديرة</h2>
+              <p>أصناف متنوعة أعددناها لكم بكل حب.</p>
             </div>
 
-            {foodSections.map((section) => (
-              <MenuSection
-                key={section.id}
-                section={section}
-                onAdd={addToCart}
+            <div className="main-menu-grid">
+              <button className="main-menu-card food-choice" onClick={() => navigate("food")}>
+                <div className="menu-card-image">
+                  <img src="/images/mokkal.png" alt="المأكولات" />
+                </div>
+                <div className="menu-card-content">
+                  <span>مذاق من الديرة</span>
+                  <h3>قائمة المأكولات</h3>
+                  <p>أكلات شعبية ووجبات سريعة بنكهات ترضي ذوقكم.</p>
+                  <strong>تصفح المأكولات <b>←</b></strong>
+                </div>
+              </button>
+
+              <button className="main-menu-card juice-choice" onClick={() => navigate("juices")}>
+                <div className="menu-card-image">
+                  <img src="/images/orang.png" alt="العصائر" />
+                </div>
+                <div className="menu-card-content">
+                  <span>انتعاش كل يوم</span>
+                  <h3>قائمة العصائر</h3>
+                  <p>عصائر طازجة وخلطات مميزة أُعدّت بعناية.</p>
+                  <strong>تصفح العصائر <b>←</b></strong>
+                </div>
+              </button>
+            </div>
+          </section>
+        </main>
+      ) : (
+        <main className="full-menu">
+          <section className="menu-hero">
+            <div className="menu-hero-content">
+              <button className="back-home-button" onClick={() => navigate("home")}>← العودة للرئيسية</button>
+              <span className="menu-hero-label">{isJuices ? "مشروبات طازجة" : "مذاق من الديرة"}</span>
+              <h1>{isJuices ? "قائمة العصائر" : "قائمة المأكولات"}</h1>
+              <p>
+                {isJuices
+                  ? "اكتشفوا تشكيلتنا من العصائر الطازجة والخلطات المميزة."
+                  : "تذوقوا أصالة الأكلات الشعبية وتنوع الوجبات المحضرة لكم."}
+              </p>
+              <span className="menu-hero-line" />
+            </div>
+            <div className="menu-hero-image">
+              <img
+                src={isJuices ? "/images/orang.png" : "/images/mokkal.png"}
+                alt={isJuices ? "عصير طازج" : "وجبة من صحن الديرة"}
               />
+            </div>
+          </section>
+
+          <div className="menu-sections-wrap">
+            {(isJuices ? juiceSections : foodSections).map((section) => (
+              <MenuSection key={section.title} section={section} onAdd={addToCart} />
             ))}
           </div>
-        )}
-      </main>
-
-      <footer className="site-footer">
-        <div className="footer-brand">صحن الديرة</div>
-
-        <p>من قلب الديرة.. مذاق يجمعنا!</p>
-
-        <span>
-          للأكلات الشعبية والوجبات السريعة والعصائر الطازجة
-        </span>
-
-        <small>
-          جميع الحقوق محفوظة © {new Date().getFullYear()} صحن الديرة
-        </small>
-
-        <div className="footer-credit">
-          تصميم وبرمجة: عياش المليكي
-        </div>
-      </footer>
-
-      {cartCount > 0 && (
-        <button
-          className="floating-cart"
-          onClick={() => setCartOpen(true)}
-        >
-          <span>🛒</span>
-          عرض الطلب
-          <b>{cartCount}</b>
-        </button>
+        </main>
       )}
+
+      <Footer />
 
       {cartOpen && (
         <Cart
           items={cartItems}
           onClose={() => setCartOpen(false)}
-          onQuantity={changeQuantity}
+          onChangeQuantity={changeQuantity}
           onRemove={removeFromCart}
           onSend={sendOrder}
         />

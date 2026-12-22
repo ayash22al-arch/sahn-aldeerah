@@ -1,0 +1,54 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <g stroke="#80602C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".25">
+    <!-- Traditional serving plate -->
+    <ellipse cx="160" cy="150" rx="105" ry="72"/>
+    <ellipse cx="160" cy="150" rx="85" ry="55"/>
+    <ellipse cx="160" cy="150" rx="61" ry="35"/>
+    <path d="M100 150q25-25 52 0 28 25 55 0"/>
+    <path d="M115 128q16-15 30 0m22 0q16-15 30 0"/>
+
+    <!-- Fork -->
+    <path d="M440 70v85m-17-85v34q0 15 17 15t17-15V70"/>
+    <path d="M440 155v120"/>
+
+    <!-- Spoon -->
+    <path d="M520 95q-38 0-38 35 0 35 38 35t38-35q0-35-38-35Z"/>
+    <path d="M520 165v110"/>
+
+    <!-- Bread -->
+    <path d="M75 340q-8-60 48-70 44-12 70 23 55-24 75 22 17 43-21 68H95q-20-13-20-43Z"/>
+    <path d="M117 299q22 12 32 38m22-48q23 14 29 39m17-16q16 9 20 23"/>
+
+    <!-- Burger -->
+    <path d="M340 340q0-62 75-62t75 62H340Z"/>
+    <path d="M340 350h150"/>
+    <path d="M345 365q72 17 140 0l-8 18q-65 18-124 0l-8-18Z"/>
+    <path d="M350 389h130q-10 42-65 42t-65-42Z"/>
+    <path d="M352 352q17-12 34 0 18 12 34 0 17-12 34 0 18 12 34 0"/>
+    <g fill="#80602C" stroke="none">
+      <ellipse cx="377" cy="303" rx="3" ry="6"/>
+      <ellipse cx="407" cy="291" rx="3" ry="6"/>
+      <ellipse cx="440" cy="300" rx="3" ry="6"/>
+      <ellipse cx="463" cy="309" rx="3" ry="6"/>
+    </g>
+
+    <!-- Chili pepper -->
+    <path d="M105 475q-48-25-24-70 20-37 69-15 30 15 55-8-7 55-52 83-24 15-48 10Z"/>
+    <path d="M149 390q-3-24 18-31 12 16 0 30"/>
+    <path d="M99 435q22 15 47 11"/>
+
+    <!-- Herb leaves -->
+    <path d="M270 490q-60-55-94-9 38 50 94 9Z"/>
+    <path d="M270 490q12-67 65-60-5 52-65 60Z"/>
+    <path d="M270 490q-5 62-58 65 1-48 58-65Z"/>
+    <path d="M270 490l-78-9m78 9 53-53m-53 53-46 56"/>
+
+    <!-- Decorative traditional arch -->
+    <path d="M390 500v-30q0-55 55-55t55 55v30"/>
+    <path d="M408 500v-29q0-37 37-37t37 37v29"/>
+    <path d="M390 500h110"/>
+    <path d="M445 415v-22m-12 11h24"/>
+  </g>
+</svg>
+
