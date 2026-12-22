@@ -61,10 +61,10 @@ const ideaSizes = ["وسط", "كبير", "لتر", "لتر ونصف"];
 const specialSizes = ["وسط", "كبير", "لتر", "لتر ونصف", "3 لتر"];
 
 const productImages = {
-  "عصير مانجو": "/images/mango.png",
-  "برتقال خلاط": "/images/orang.png",
-  "مقلقل لحم": "/images/mokkal.png",
-  "مطبق": "/images/motabk.png",
+  "عصير مانجو": "/images/mango.webp",
+  "برتقال خلاط": "/images/orang.webp",
+  "مقلقل لحم": "/images/mokkal.webp",
+  "مطبق": "/images/motabk.webp",
 };
 
 function makeJuiceProducts(names, prices, sizes, category) {
@@ -484,13 +484,13 @@ export default function App() {
 
             <div className="hero-visual">
               <div className="hero-image-main">
-                <img src="/images/mokkal.png" alt="مقلقل لحم" />
+                <img src="/images/mokkal.webp" alt="مقلقل لحم" />
               </div>
               <div className="hero-image-juice">
-                <img src="/images/orang.png" alt="عصير برتقال طازج" />
+                <img src="/images/orang.webp" alt="عصير برتقال طازج" />
               </div>
               <div className="hero-image-small">
-                <img src="/images/motabk.png" alt="مطبق" />
+                <img src="/images/motabk.webp" alt="مطبق" />
               </div>
               <span className="hero-stamp">طازج<br />ولذيذ</span>
               <span className="hero-decoration">✦</span>
@@ -507,7 +507,7 @@ export default function App() {
             <div className="main-menu-grid">
               <button className="main-menu-card food-choice" onClick={() => navigate("food")}>
                 <div className="menu-card-image">
-                  <img src="/images/mokkal.png" alt="المأكولات" />
+                  <img src="/images/mokkal.webp" alt="المأكولات" />
                 </div>
                 <div className="menu-card-content">
                   <span>مذاق من الديرة</span>
@@ -519,7 +519,7 @@ export default function App() {
 
               <button className="main-menu-card juice-choice" onClick={() => navigate("juices")}>
                 <div className="menu-card-image">
-                  <img src="/images/orang.png" alt="العصائر" />
+                  <img src="/images/orang.webp" alt="العصائر" />
                 </div>
                 <div className="menu-card-content">
                   <span>انتعاش كل يوم</span>
@@ -547,7 +547,7 @@ export default function App() {
             </div>
             <div className="menu-hero-image">
               <img
-                src={isJuices ? "/images/orang.png" : "/images/mokkal.png"}
+                src={isJuices ? "/images/orang.webp" : "/images/mokkal.webp"}
                 alt={isJuices ? "عصير طازج" : "وجبة من صحن الديرة"}
               />
             </div>
