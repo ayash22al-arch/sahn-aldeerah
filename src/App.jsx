@@ -7,15 +7,22 @@ import "./heritage.css";
 
 const WHATSAPP_NUMBER = "967717340649";
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
+const assetPath = (path) => `${BASE_PATH}${path}`;
+
 const productImages = {
-  "عصير مانجو": "/images/mango.webp",
-  "برتقال خلاط": "/images/orang.webp",
-  "مقلقل لحم": "/images/mokkal.webp",
-  "مطبق": "/images/motabk.webp",
+  "عصير مانجو": assetPath("/images/mango.webp"),
+  "برتقال خلاط": assetPath("/images/orang.webp"),
+  "مقلقل لحم": assetPath("/images/mokkal.webp"),
+  "مطبق": assetPath("/images/motabk.webp"),
 };
 
 function getCurrentPage() {
-  const path = window.location.pathname;
+  let path = window.location.pathname;
+
+  if (BASE_PATH && path.startsWith(BASE_PATH)) {
+    path = path.slice(BASE_PATH.length) || "/";
+  }
 
   if (path === "/admin") return "admin";
   if (path === "/juices") return "juices";
@@ -483,7 +490,9 @@ export default function App() {
   );
 
   function navigate(nextPage) {
-    const path = nextPage === "home" ? "/" : `/${nextPage}`;
+    const path =
+      BASE_PATH +
+      (nextPage === "home" ? "/" : `/${nextPage}`);
 
     if (window.location.pathname !== path) {
       window.history.pushState({}, "", path);
@@ -631,18 +640,24 @@ export default function App() {
 
             <div className="hero-visual">
               <div className="hero-image-main">
-                <img src="/images/mokkal.webp" alt="مقلقل لحم" />
+                <img
+                  src={assetPath("/images/mokkal.webp")}
+                  alt="مقلقل لحم"
+                />
               </div>
 
               <div className="hero-image-juice">
                 <img
-                  src="/images/orang.webp"
+                  src={assetPath("/images/orang.webp")}
                   alt="عصير برتقال طازج"
                 />
               </div>
 
               <div className="hero-image-small">
-                <img src="/images/motabk.webp" alt="مطبق" />
+                <img
+                  src={assetPath("/images/motabk.webp")}
+                  alt="مطبق"
+                />
               </div>
 
               <span className="hero-stamp">
@@ -668,7 +683,10 @@ export default function App() {
                 onClick={() => navigate("food")}
               >
                 <div className="menu-card-image">
-                  <img src="/images/mokkal.webp" alt="المأكولات" />
+                  <img
+                    src={assetPath("/images/mokkal.webp")}
+                    alt="المأكولات"
+                  />
                 </div>
 
                 <div className="menu-card-content">
@@ -690,7 +708,10 @@ export default function App() {
                 onClick={() => navigate("juices")}
               >
                 <div className="menu-card-image">
-                  <img src="/images/orang.webp" alt="العصائر" />
+                  <img
+                    src={assetPath("/images/orang.webp")}
+                    alt="العصائر"
+                  />
                 </div>
 
                 <div className="menu-card-content">
@@ -741,8 +762,8 @@ export default function App() {
               <img
                 src={
                   isJuices
-                    ? "/images/orang.webp"
-                    : "/images/mokkal.webp"
+                    ? assetPath("/images/orang.webp")
+                    : assetPath("/images/mokkal.webp")
                 }
                 alt={
                   isJuices
