@@ -71,6 +71,13 @@ img {
   border-bottom: 1px solid rgba(214, 173, 87, 0.24);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .brand {
   display: flex;
   align-items: center;
