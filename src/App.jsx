@@ -560,15 +560,26 @@ export default function App() {
       return `${index + 1}. ${item.name}${sizeText}\nالكمية: ${item.quantity}\nالسعر: ${item.price} ريال\nالإجمالي: ${item.price * item.quantity} ريال`;
     });
 
+    // const message = [
+    //   "السلام عليكم ورحمة الله وبركاته",
+    //   "أرغب بطلب من صحن الديرة:",
+    //   "",
+    //   ...lines,
+    //   "",
+    //   `الإجمالي الكلي: ${total} ريال`,
+    //   "يعطيكم العافية.",
+    // ].join("\n");
+
     const message = [
-      "السلام عليكم ورحمة الله وبركاته",
-      "أرغب بطلب من صحن الديرة:",
-      "",
-      ...lines,
-      "",
-      `الإجمالي الكلي: ${total} ريال`,
-      "يعطيكم العافية.",
-    ].join("\n");
+  "هلا والله يعطيكم العافية",
+  "",
+  "طلبي",
+  "",
+  ...lines,
+  "",
+  `الإجمالي الكلي: ${total} ريال`,
+  "بانتظار التأكيد",
+].join("\n");
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       message
